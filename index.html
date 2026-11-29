@@ -448,6 +448,7 @@
   async function requestQuote(){
     var raw=address.value.trim();
     if(raw.length<8){setQuoteNote(isEnglish()?'Please enter a complete street address.':'请输入完整门牌号、街道和区域','error');address.focus();return false}
+    if(quote&&quotedAddress===normalizedAddress()){updateCart();return true}
     button.disabled=true;button.textContent=isEnglish()?'Calculating…':'正在计算…';setQuoteNote(isEnglish()?'Checking driving distance…':'正在核对驾车距离…','');
     try{
       var joiner=ORDER_API_ENDPOINT.indexOf('?')>=0?'&':'?';
@@ -457,13 +458,12 @@
       if(!data.serviceable){quote=null;quotedAddress='';var far=Boolean(data.requiresConfirmation);setQuoteNote(far?(isEnglish()?'Long-distance delivery requires confirmation. Please contact us before ordering.':'距离较远，请先联系商家确认配送。'):(isEnglish()?'This address is currently outside our delivery area. Please choose pickup or contact us.':'该地址目前暂不配送，请选择自取或先联系商家。'),'error');updateCart();return false}
       quote={fee:Number(data.fee||0),distanceKm:Number(data.distanceKm||0),resolvedAddress:String(data.resolvedAddress||raw),tier:String(data.tier||'')};
       quotedAddress=normalizedAddress();window.YUJI_DELIVERY_ZONES.auto={fee:quote.fee,label:quote.distanceKm.toFixed(1)+'公里'};
-      setQuoteNote((isEnglish()?'Driving distance '+quote.distanceKm.toFixed(1)+' km · Delivery ':'驾车距离 '+quote.distanceKm.toFixed(1)+' 公里 · 配送费 ')+money(quote.fee)+(isEnglish()?' · Group orders may receive a delivery discount.':' · 加群拼单可享运费优惠。'),'ok');updateCart();return true;
+      setQuoteNote((isEnglish()?'Driving distance '+quote.distanceKm.toFixed(1)+' km · Delivery ':'驾车距离 '+quote.distanceKm.toFixed(1)+' 公里 · 配送费 ')+money(quote.fee)+(isEnglish()?' · Join the customer group to take part in same-area group delivery; discounts apply after a group is formed.':' · 加群可参与同区拼单，成团后返配送费优惠。'),'ok');updateCart();return true;
     }catch(e){quote=null;quotedAddress='';setQuoteNote(isEnglish()?'Delivery fee could not be calculated. Please check the address and try again.':'配送费暂时无法计算，请检查地址后重试。','error');updateCart();return false}
     finally{button.disabled=false;button.textContent=isEnglish()?'Calculate delivery':'计算配送费'}
   }
   button.onclick=requestQuote;
   address.addEventListener('input',function(){if(quote&&quotedAddress!==normalizedAddress())clearQuote()});
-  address.addEventListener('blur',function(){if(mode==='配送'&&!quote&&address.value.trim().length>=8)requestQuote()});
 
   document.querySelectorAll('[data-mode]').forEach(function(modeButton){
     modeButton.onclick=function(){
@@ -478,7 +478,7 @@
   var previousBuild=buildOrderPayload;buildOrderPayload=function(){var payload=previousBuild();if(mode==='配送'&&quote){payload.fulfilment.deliveryFee=quote.fee;payload.fulfilment.deliveryDistanceKm=quote.distanceKm;payload.fulfilment.resolvedAddress=quote.resolvedAddress;payload.fulfilment.deliveryTier=quote.tier;payload.fulfilment.deliveryZone='automatic';payload.fulfilment.deliveryZoneLabel=quote.distanceKm.toFixed(1)+'公里';payload.fulfilment.method='配送 · '+quote.distanceKm.toFixed(1)+'公里（'+selectedDeliveryLabel()+'）';payload.pricing.deliveryFee=quote.fee;payload.pricing.total=payload.pricing.subtotal+quote.fee}return payload};
   var previousCheckout=document.getElementById('checkout').onclick;document.getElementById('checkout').onclick=async function(){if(mode==='配送'&&(!quote||quotedAddress!==normalizedAddress())){var ok=await requestQuote();if(!ok)return}previousCheckout.call(this)};
   var lang=document.getElementById('langSwitch'),previousLang=lang&&lang.onclick;if(lang)lang.onclick=function(){if(previousLang)previousLang.call(this);setTimeout(function(){button.textContent=isEnglish()?'Calculate delivery':'计算配送费';if(quote)setQuoteNote((isEnglish()?'Driving distance '+quote.distanceKm.toFixed(1)+' km · Delivery ':'驾车距离 '+quote.distanceKm.toFixed(1)+' 公里 · 配送费 ')+money(quote.fee),'ok');else setQuoteNote(isEnglish()?'Enter your full address to calculate delivery.':'填写完整地址后计算配送费','');updateCart()},0)};
-  document.querySelector('.notice-foot').innerHTML='配送订单商品金额 A$26 起送；填写地址后系统自动计算配送费。<br>加入顾客群，同区拼单可享配送费优惠。';
+  document.querySelector('.notice-foot').innerHTML='配送订单商品金额 A$26 起送；填写地址后系统自动计算配送费。<br>加入顾客群，可参与同区拼单，成团后返配送费优惠。';
   document.querySelectorAll('.notice-item span')[2].textContent='餐盒装或真空包装；真空包装保质期更久，可带包装加热食用，需冷藏。';
   renderMenu();updateCart();
 })();
