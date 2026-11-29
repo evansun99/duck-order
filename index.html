@@ -353,6 +353,40 @@ html[lang="en"] .campaign-zh{display:none}.campaign-en{display:none}html[lang="e
   </script>
 
 
+<script id="regularPricingScript">
+(function(){
+  // Melbourne daylight-saving time: promotion ends at 8 pm on 29 November 2026.
+  var cutoff=Date.parse('2026-11-29T20:00:00+11:00'),applied=false,needsReview=false;
+  function activate(){
+    if(applied||Date.now()<cutoff)return;
+    applied=true;needsReview=Object.keys(cart).length>0;
+    products.forEach(function(p){
+      if(p.originalSinglePrice)p.singlePrice=p.originalSinglePrice;
+      if(p.originalBoxPrice){p.boxPrice=p.originalBoxPrice;p.boxDiscount=0}
+      if(p.originalPortionPrice)p.portionPrice=p.originalPortionPrice;
+    });
+    sampler.price=sampler.originalPrice;
+    var style=document.createElement('style');style.textContent='.was-price,.single-was,.saving{display:none!important}';document.head.appendChild(style);
+    var banner=document.getElementById('campaignCountdown');if(banner)banner.hidden=true;
+    var combo=document.querySelectorAll('main .combo-section')[1];if(combo)combo.hidden=true;
+    document.querySelectorAll('[data-combo]').forEach(function(b){b.disabled=true});
+    Object.keys(cart).forEach(function(key){
+      var item=cart[key],p=products.find(function(x){return key===x.id+'-box'||key===x.id+'-single'||key===x.id+'-portion'});
+      if(key.indexOf('combo-')===0){delete cart[key];return}
+      if(p)item.price=key.endsWith('-box')?p.boxPrice:key.endsWith('-single')?p.singlePrice:p.portionPrice;
+      if(key==='sampler')item.price=sampler.price;
+    });
+    renderMenu();updateCart();
+    if(typeof showToast==='function')showToast('活动已结束，价格已恢复原价；组合优惠已下架。请核对购物车。');
+  }
+  activate();setInterval(activate,1000);
+  document.getElementById('addCombo').addEventListener('click',function(event){if(applied){event.stopImmediatePropagation();closeModal('comboOverlay');showToast('组合优惠已结束，请按单品原价选购。')}},true);
+  document.getElementById('checkout').addEventListener('click',function(){activate();needsReview=false},true);
+  document.getElementById('finalSubmitOrder').addEventListener('click',function(event){
+    activate();if(needsReview){event.stopImmediatePropagation();closeModal('submitConfirmOverlay');showStep('#orderStep','确认订单');showToast('活动已结束，请按原价重新核对订单。')}
+  },true);
+})();
+</script>
 <script id="campaignCountdownScript">
 (function(){
   var banner=document.getElementById('campaignCountdown');
