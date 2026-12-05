@@ -150,7 +150,7 @@
       noticeStyle.textContent = '.notice-lead{display:flex;align-items:center;gap:8px;min-width:0}.notice-lead>span:last-child{font-size:14px;letter-spacing:.02em}.notice-marker{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#2a0803;font-size:13px;box-shadow:0 0 0 4px rgba(255,194,41,.12);flex:0 0 auto}.notice-toggle{transition:transform .18s ease,box-shadow .18s ease}.notice-toggle:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(223,48,28,.34),inset 0 0 0 1px rgba(255,255,255,.08)}';
       document.head.appendChild(noticeStyle);
     }
-    $('.notice-foot').innerHTML = '配送订单商品金额 A$26 起送，填写地址后自动计算运费。<br>同日同区满 2 单，各自正常下单；送达后每单返运费：实付运费 A$5.99 及以下返 A$1，以上返 A$1.50（免运费除外）。';
+    $('.notice-foot').innerHTML = '配送订单商品金额 A$26 起送，填写地址后自动计算运费。<br>扫码加入微信群；同区拼单成功后可享运费优惠，并接收现货通知。';
     renderMenu();
     document.querySelectorAll('.dish').forEach(function (card) {
       var unit = card.querySelector('.unit');
@@ -218,7 +218,7 @@
         $('#noticeToggle').innerHTML=english?'<span class="notice-lead"><span class="notice-marker">★</span><span>Pickup & Delivery Info</span></span><span class="quick-icon">＋</span>':'<span class="notice-lead"><span class="notice-marker">★</span><span>查看自取与配送说明</span></span><span class="quick-icon">＋</span>';
         var notice=document.querySelectorAll('.notice-item');
         if(notice.length>=4){notice[0].querySelector('strong').textContent=english?'📍 Pickup':'📍 自取';notice[0].querySelector('span').innerHTML=english?'Address: 1A Finch Street, Malvern East.<br>Please confirm stock with us before pickup. We recommend ordering one day ahead; same-day stock is limited.':'地址：1A Finch Street, Malvern East。<br>若当天自取，请先与商家确认是否有现货。建议提前一天预订，当天现货当天售完。';notice[1].querySelector('strong').textContent=english?'🚚 Delivery':'🚚 统一配送';notice[1].querySelector('span').textContent=english?'Delivery every Monday, Wednesday, Friday and Sunday at 11:00am. Please order by 9:00pm the day before.':'每周一、周三、周五、周日11:00am统一配送，请您尽量于前一天9:00pm前完成预订。';notice[2].querySelector('strong').textContent=english?'📦 Packaging':'📦 包装方式';notice[2].querySelector('span').textContent=english?'Meal box or vacuum-packed; vacuum packaging has a longer shelf life, can be reheated in the sealed bag, and must be refrigerated.':'餐盒装或真空包装；真空包装保质期更久，可带包装加热食用，需冷藏。';notice[3].querySelector('strong').textContent=english?'💬 WeChat Customer Group':'💬 微信顾客群';notice[3].querySelector('span').textContent=english?'Scan to join our customer group for group-order delivery discounts and ready-stock updates.':'扫码进入顾客群，可拼单享运费优惠，并接收现货通知。';}var groupTitle=$('#groupJoinTitle'),groupText=$('#groupJoinText'),groupAction=$('#groupJoinAction');if(groupTitle)groupTitle.textContent=english?'💬 Join our WeChat group':'💬 加入微信群';if(groupText)groupText.textContent=english?'Scan to join our customer group for group-order delivery discounts and ready-stock updates.':'扫码进入顾客群，可拼单享运费优惠，并接收现货通知。';if(groupAction)groupAction.textContent=english?'Scan to join →':'扫码进群 →';
-        $('.notice-foot').innerHTML=english?'A$26 minimum for delivery; enter your address for the delivery fee.<br>Two or more orders in the same area and delivery day: after delivery, A$1 back per order when the paid delivery fee is A$5.99 or less, or A$1.50 when higher (excluding free delivery).':'配送订单商品金额 A$26 起送，填写地址后自动计算运费。<br>同日同区满 2 单，各自正常下单；送达后每单返运费：实付运费 A$5.99 及以下返 A$1，以上返 A$1.50（免运费除外）。';
+        $('.notice-foot').innerHTML=english?'A$26 minimum for delivery; enter your address for the delivery fee.<br>Scan to join our WeChat group; successful same-area group orders can receive a delivery-fee discount and ready-stock updates.':'配送订单商品金额 A$26 起送，填写地址后自动计算运费。<br>扫码加入微信群；同区拼单成功后可享运费优惠，并接收现货通知。';
         var lookupTitle=$('#statusLookupTitle'),lookupHint=$('#statusLookupHint'),lookupOrder=$('#statusOrderNumber'),lookupPhone=$('#statusPhoneLast4'),lookupButton=$('#statusLookupButton');if(lookupTitle)lookupTitle.textContent=english?'Track your order':'查询订单状态';if(lookupHint)lookupHint.textContent=english?'Enter order number and the last 4 phone digits':'输入订单号和手机号后四位';if(lookupOrder)lookupOrder.placeholder=english?'Order number':'订单号';if(lookupPhone)lookupPhone.placeholder=english?'Last 4 phone digits':'手机号后四位';if(lookupButton)lookupButton.textContent=english?'Check':'查询';var searchToggleText=$('#searchToggleText'),statusToggleText=$('#statusToggleText'),searchInput=$('#search');if(searchToggleText)searchToggleText.textContent=english?'⌕ Search products':'⌕ 搜索商品';if(statusToggleText)statusToggleText.textContent=english?'Track order status':'查询订单状态';if(searchInput)searchInput.placeholder=english?'Search products':'搜索商品';
         document.querySelector('.cat').textContent=english?'All items':'全部卤味';
         document.querySelector('main .section-head h2').textContent=english?'Sweet Mala Braised Duck':'甜麻辣卤味';
@@ -410,7 +410,7 @@
     if(deliveryButton)deliveryButton.textContent=english?'Delivery':'配送';
     document.getElementById('deliveryAreaLabel').textContent=english?'Delivery zone':'配送区域';
     area.options[0].textContent=english?'Choose a delivery zone':'请选择配送区域';
-    document.querySelector('.notice-foot').innerHTML=english?'A$26 minimum for delivery; enter your address for the delivery fee.<br>Two or more orders in the same area and delivery day: after delivery, A$1 back per order when the paid delivery fee is A$5.99 or less, or A$1.50 when higher (excluding free delivery).':'配送订单商品金额 A$26 起送，填写地址后自动计算运费。<br>同日同区满 2 单，各自正常下单；送达后每单返运费：实付运费 A$5.99 及以下返 A$1，以上返 A$1.50（免运费除外）。';
+    document.querySelector('.notice-foot').innerHTML=english?'A$26 minimum for delivery; enter your address for the delivery fee.<br>Scan to join our WeChat group; successful same-area group orders can receive a delivery-fee discount and ready-stock updates.':'配送订单商品金额 A$26 起送，填写地址后自动计算运费。<br>扫码加入微信群；同区拼单成功后可享运费优惠，并接收现货通知。';
     setAreaNote();
   }
   var lang=document.getElementById('langSwitch'),oldLang=lang&&lang.onclick;
@@ -426,7 +426,7 @@
   var priceStyle=document.createElement('style');
   priceStyle.textContent='.was-price,.single-was,.saving{display:none!important}';
   document.head.appendChild(priceStyle);
-  document.querySelector('.notice-foot').innerHTML='配送订单商品金额 A$26 起送，填写地址后自动计算运费。<br>同日同区满 2 单，各自正常下单；送达后每单返运费：实付运费 A$5.99 及以下返 A$1，以上返 A$1.50（免运费除外）。';
+  document.querySelector('.notice-foot').innerHTML='配送订单商品金额 A$26 起送，填写地址后自动计算运费。<br>扫码加入微信群；同区拼单成功后可享运费优惠，并接收现货通知。';
   applyDeliveryLanguage();renderMenu();updateCart();
 })();
 </script>
@@ -482,7 +482,7 @@
   var previousBuild=buildOrderPayload;buildOrderPayload=function(){var payload=previousBuild();if(mode==='配送'&&quote){payload.fulfilment.deliveryFee=quote.fee;payload.fulfilment.deliveryDistanceKm=quote.distanceKm;payload.fulfilment.resolvedAddress=quote.resolvedAddress;payload.fulfilment.deliveryTier=quote.tier;payload.fulfilment.deliveryZone='automatic';payload.fulfilment.deliveryZoneLabel=quote.distanceKm.toFixed(1)+'公里';payload.fulfilment.method='配送 · '+quote.distanceKm.toFixed(1)+'公里（'+selectedDeliveryLabel()+'）';payload.pricing.deliveryFee=quote.fee;payload.pricing.total=payload.pricing.subtotal+quote.fee}return payload};
   var previousCheckout=document.getElementById('checkout').onclick;document.getElementById('checkout').onclick=async function(){if(mode==='配送'&&(!quote||quotedAddress!==normalizedAddress())){var ok=await requestQuote();if(!ok)return}previousCheckout.call(this)};
   var lang=document.getElementById('langSwitch'),previousLang=lang&&lang.onclick;if(lang)lang.onclick=function(){if(previousLang)previousLang.call(this);setTimeout(function(){button.textContent=isEnglish()?'Calculate delivery':'计算配送费';if(quote)setQuoteNote((isEnglish()?'Driving distance '+quote.distanceKm.toFixed(1)+' km · Delivery ':'驾车距离 '+quote.distanceKm.toFixed(1)+' 公里 · 配送费 ')+money(quote.fee),'ok');else setQuoteNote(isEnglish()?'Enter your full address to calculate delivery.':'填写完整地址后计算配送费','');updateCart()},0)};
-  document.querySelector('.notice-foot').innerHTML='配送订单商品金额 A$26 起送，填写地址后自动计算运费。<br>同日同区满 2 单，各自正常下单；送达后每单返运费：实付运费 A$5.99 及以下返 A$1，以上返 A$1.50（免运费除外）。';
+  document.querySelector('.notice-foot').innerHTML='配送订单商品金额 A$26 起送，填写地址后自动计算运费。<br>扫码加入微信群；同区拼单成功后可享运费优惠，并接收现货通知。';
   document.querySelectorAll('.notice-item span')[2].textContent='餐盒装或真空包装；真空包装保质期更久，可带包装加热食用，需冷藏。';
   renderMenu();updateCart();
 })();
