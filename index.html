@@ -527,6 +527,45 @@
 })();
 
 </script>
+<style>
+#wxReplay{display:block;margin:6px auto 0;padding:10px 16px;background:none;border:none;font:inherit;font-size:13px;color:var(--gold)}
+#wxGuide{position:fixed;inset:0;z-index:25;pointer-events:none;color:#ffda83;animation:wxFade 3s both}
+#wxGuide svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 3px #210d04)}
+#wxGuide path{stroke-dasharray:6 6;animation:wxFlow .85s linear infinite}
+#wxGuide div{position:absolute;top:48%;left:50%;transform:translate(-50%,-100%);background:rgba(38,16,11,.94);border:1px solid #ffda8366;border-radius:16px;padding:12px 16px;text-align:center;width:max-content;max-width:88vw;font-size:15px;line-height:1.6;font-weight:700;box-shadow:0 4px 18px #21090033}
+#wxGuide small{display:block;font-size:13px;color:#fff6e7;font-weight:400}
+@keyframes wxFlow{to{stroke-dashoffset:-24}}
+@keyframes wxFade{0%,100%{opacity:0}6%,91%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#wxGuide,#wxGuide path{animation:none}}
+</style>
+<script>
+(()=>{
+ if(!/MicroMessenger/i.test(navigator.userAgent)||!/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent))return;
+ const key='yuji.wxStar.seen',en=()=>document.documentElement.lang==='en';
+ const replay=document.createElement('button');
+ replay.type='button';replay.id='wxReplay';
+ const label=()=>replay.textContent=en()?'☆ How to star this menu':'☆ 如何星标菜单';
+ label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ document.querySelector('.footer-note').before(replay);
+ let guide,timer;
+ function close(){clearTimeout(timer);if(guide)guide.remove();guide=null}
+ function show(){
+   close();
+   guide=document.createElement('aside');guide.id='wxGuide';guide.setAttribute('role','status');
+   guide.innerHTML='<div>'+(en()?'Star this menu in WeChat<small>Drag from the left edge to ☆ at bottom right</small>':'加入微信星标，下次点餐更方便<small>从屏幕左边缘拖到右下角 ☆ 后松手</small>')+'</div><svg aria-hidden="true" viewBox="0 0 390 800" preserveAspectRatio="none" fill="currentColor"><circle cx="7" cy="410" r="6"/><path d="M7 410 Q85 625 333 716" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><polygon points="344,720 323,701 325,713 316,722"/></svg>';
+   document.body.append(guide);timer=setTimeout(close,3000);
+ }
+ replay.addEventListener('click',show);
+ for(const event of ['pointerdown','touchstart','click','keydown','pagehide'])window.addEventListener(event,close,{capture:true,passive:true});
+ function first(){
+   if(document.hidden)return;
+   document.removeEventListener('visibilitychange',first);
+   try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch(_){return}
+   show();
+ }
+ if(document.hidden)document.addEventListener('visibilitychange',first);else first();
+})();
+</script>
 </body>
 </html>
 
